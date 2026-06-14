@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ledger Nilai — XI MPLB Semester Genap 2025/2026</title>
+<title>Ledger Nilai — XI AKL  Semester Genap 2025/2026</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,700;9..144,800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -150,8 +150,61 @@ tr:last-child td{border-bottom:none;}
 .rekap-rata{font-size:15px;font-weight:800;color:var(--navy);margin-top:3px;}
 .rekap-rata span{font-size:11px;font-weight:500;color:var(--muted);}
 
+/* ═══════════════════════════════════════════════
+   FLOATING ACTION BUTTON — KEMBALI KE PORTAL
+   ═══════════════════════════════════════════════ */
+.fab-back{
+  position:fixed;
+  left:20px;
+  bottom:20px;
+  z-index:999;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:var(--navy);
+  color:#fff;
+  padding:13px 22px 13px 14px;
+  border-radius:50px;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:700;
+  box-shadow:0 8px 24px rgba(12,26,58,.35), 0 2px 6px rgba(12,26,58,.2);
+  transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+  border:1px solid rgba(255,255,255,.08);
+  animation:fab-in .5s ease;
+}
+.fab-back:hover{
+  transform:translateY(-3px) scale(1.03);
+  background:var(--navy3);
+  box-shadow:0 12px 32px rgba(12,26,58,.45);
+}
+.fab-back:active{
+  transform:translateY(-1px) scale(.98);
+}
+.fab-back .fab-icon{
+  width:32px;height:32px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:var(--navy);
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;font-weight:800;flex-shrink:0;
+  box-shadow:0 2px 6px rgba(0,0,0,.15);
+}
+.fab-back .fab-text{display:flex;flex-direction:column;line-height:1.25;}
+.fab-back .fab-text small{font-size:9px;font-weight:500;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.06em;}
+
+@keyframes fab-in{
+  from{opacity:0;transform:translateY(20px) scale(.9);}
+  to{opacity:1;transform:translateY(0) scale(1);}
+}
+
+@media (max-width:600px){
+  .fab-back{padding:13px;border-radius:50%;left:16px;bottom:16px;}
+  .fab-back .fab-text{display:none;}
+  .fab-back .fab-icon{width:28px;height:28px;font-size:14px;}
+}
+
 @media print{
-  .topbar,.tabs-wrap,.table-toolbar,.btn,.stats-row,.update-bar{display:none!important;}
+  .topbar,.tabs-wrap,.table-toolbar,.btn,.stats-row,.update-bar,.fab-back{display:none!important;}
   .hero-strip{-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:12px 20px;}
   .main{padding:10px 14px!important;}
   .panel{display:block!important;}
@@ -170,12 +223,11 @@ tr:last-child td{border-bottom:none;}
   <div class="topbar-brand">
     <div class="topbar-logo">AK</div>
     <div class="topbar-title">
-      Ledger Nilai — XTJKT1
+      Ledger Nilai — XITJKT1
       <span>Semester Genap · TP 2025/2026</span>
     </div>
   </div>
   <div class="topbar-actions">
-    <a href="https://alex-bahy.github.io/Portal-Kelas-XIAKL-2026/" class="btn btn-back">← Kembali ke Portal</a>
     <button class="btn btn-reload" onclick="loadData()">↻ Refresh Data</button>
     <button class="btn btn-excel" onclick="downloadExcel()">⬇ Excel</button>
     <button class="btn btn-pdf" onclick="downloadPDF()">⬇ PDF</button>
@@ -187,7 +239,7 @@ tr:last-child td{border-bottom:none;}
 <div class="hero-strip">
   <div class="hero-inner">
     <h1>Ledger Nilai <em>Semester Genap</em></h1>
-    <p>Kelas X Manajemen Perkantoran dan Layanan Bisnis · Tahun Pelajaran 2025/2026</p>
+    <p>Kelas XI Teknik Jaringan Komputer dan Telekomunikasi 1 · Tahun Pelajaran 2025/2026</p>
     <div class="stats-row">
       <div class="stat-chip"><div class="n" id="s-siswa">—</div><div class="l">Siswa</div></div>
       <div class="stat-chip"><div class="n">12</div><div class="l">Mata Pelajaran</div></div>
@@ -233,17 +285,32 @@ tr:last-child td{border-bottom:none;}
 
 </main>
 
+<!-- FLOATING BACK BUTTON -->
+<a href="
+https://alex-bahy.github.io/Portal-Kelas-XIAKL-2026/" class="fab-back" title="Kembali ke Portal Kelas XI TJKT2">
+  <span class="fab-icon">←</span>
+  <span class="fab-text">Kembali ke<br><small>PORTAL KELAS</small></span>
+</a>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 // ═══════════════════════════════════════════════
 // ▼▼▼ GANTI URL INI DENGAN URL WEB APP ANDA ▼▼▼
 // ═══════════════════════════════════════════════
-const API_URL = 'https://script.google.com/macros/s/AKfycbyef7K4J88lGh2UFVmW9yBXhu9WT2F_aLJGIVujUXMiOZCtHUmVWJ3jAONpYMqxpRd-/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbyO2iCM4Z-x9pSqYnozK2WfoUq9v1N6w0iDOMrTN9lWrikvgO-rMIkPSG-sllZyu5bP/exec';
 // ═══════════════════════════════════════════════
 // ▲▲▲ SELESAI — tidak perlu ubah yang lain  ▲▲▲
 // ═══════════════════════════════════════════════
 
 let STATE = { mapel: [], siswa: [], loaded: false };
+
+// ── HELPER FORMAT ANGKA (2 DESIMAL) ─────────────────────────
+function fmt2(v) {
+  if (v === null || v === undefined || v === '') return '—';
+  const n = Number(v);
+  if (isNaN(n)) return '—';
+  return n.toFixed(2);
+}
 
 // ── API ──────────────────────────────────────────────────────
 async function loadData() {
@@ -309,7 +376,7 @@ function updateHeroStats() {
   const filled = STATE.siswa.reduce((a,s) => a + s.nilai.filter(v=>v!==null).length, 0);
   const withR  = STATE.siswa.filter(s => s.rata !== null);
   const rata   = withR.length
-    ? (withR.reduce((a,s)=>a+s.rata,0)/withR.length).toFixed(2) : '—';
+    ? fmt2(withR.reduce((a,s)=>a+s.rata,0)/withR.length) : '—';
   document.getElementById('s-siswa').textContent  = total;
   document.getElementById('s-terisi').textContent = filled;
   document.getElementById('s-rata').textContent   = rata;
@@ -322,7 +389,7 @@ function renderLedger() {
   const pct        = totalCells ? Math.round(filled/totalCells*100) : 0;
 
   const withR  = siswa.filter(s=>s.rata!==null);
-  const rata   = withR.length?(withR.reduce((a,s)=>a+s.rata,0)/withR.length).toFixed(2):'—';
+  const rata   = withR.length?fmt2(withR.reduce((a,s)=>a+s.rata,0)/withR.length):'—';
   const hi     = siswa.filter(s=>s.rata!==null&&s.rata>=80).length;
   const mid    = siswa.filter(s=>s.rata!==null&&s.rata>=65&&s.rata<80).length;
   const lo     = siswa.filter(s=>s.rata!==null&&s.rata<65).length;
@@ -390,27 +457,27 @@ function renderLedger() {
       if(v===null) { rows+=`<td class="td-val empty">—</td>`; }
       else {
         const vc = v>=80?'val-hi':v>=65?'val-mid':'val-lo';
-        rows+=`<td class="td-val ${vc}">${v}</td>`;
+        rows+=`<td class="td-val ${vc}">${fmt2(v)}</td>`;
       }
     });
-    rows+=`<td class="td-jumlah">${s.jumlah!==null?Math.round(s.jumlah):'—'}</td>
-           <td class="td-rata">${s.rata!==null?s.rata.toFixed(2):'—'}</td>
+    rows+=`<td class="td-jumlah">${fmt2(s.jumlah)}</td>
+           <td class="td-rata">${fmt2(s.rata)}</td>
            <td class="td-rank">${badge}</td></tr>`;
   });
 
   const mapelAvg = mapel.map((_,mi)=>{
     const vals=siswa.map(s=>s.nilai[mi]).filter(v=>v!==null);
-    return vals.length?(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1):'—';
+    return vals.length?fmt2(vals.reduce((a,b)=>a+b,0)/vals.length):'—';
   });
   const withRata=siswa.filter(s=>s.rata!==null);
-  const rataK=withRata.length?(withRata.reduce((a,s)=>a+s.rata,0)/withRata.length).toFixed(2):'—';
+  const rataK=withRata.length?fmt2(withRata.reduce((a,s)=>a+s.rata,0)/withRata.length):'—';
   rows+=`<tr class="row-footer"><td colspan="3" class="td-nama">RATA-RATA KELAS</td>
     ${mapelAvg.map(v=>`<td>${v}</td>`).join('')}
     <td>—</td><td>${rataK}</td><td>—</td></tr>`;
 
   const tableHtml = `<div class="table-outer">
     <div class="table-toolbar">
-      <div class="table-toolbar-title">📊 Ledger Nilai — XTJKT1· Semester Genap 2025/2026</div>
+      <div class="table-toolbar-title">📊 Ledger Nilai — XIAKL · Semester Genap 2025/2026</div>
       <div class="legend">
         <span><span class="legend-dot" style="background:var(--sky)"></span>Umum</span>
         <span><span class="legend-dot" style="background:var(--teal)"></span>Kejuruan</span>
@@ -434,7 +501,7 @@ function renderRekap() {
   const noValue = siswa.filter(s=>s.rata===null);
 
   const withR = siswa.filter(s=>s.rata!==null);
-  const rata  = withR.length?(withR.reduce((a,s)=>a+s.rata,0)/withR.length).toFixed(2):'—';
+  const rata  = withR.length?fmt2(withR.reduce((a,s)=>a+s.rata,0)/withR.length):'—';
   const hi    = withR.filter(s=>s.rata>=80).length;
   const cards = [
     {l:'Total Siswa',     v:siswa.length, s:'terdaftar'},
@@ -468,7 +535,7 @@ function renderRekap() {
       <td>${badge}</td><td class="td-no">${s.no}</td>
       <td class="td-nis">${s.nis||'—'}</td>
       <td class="td-nama">${s.nama}</td>
-      <td class="td-rata">${s.rata.toFixed(2)}</td>
+      <td class="td-rata">${fmt2(s.rata)}</td>
       <td style="color:var(--muted)">${s.nilai.filter(v=>v!==null).length} mapel</td>
     </tr>`;
   });
@@ -503,7 +570,7 @@ function renderRekap() {
         <div class="rekap-name">${s.nama}</div>
         <div class="rekap-nis">NIS: ${s.nis||'—'}</div>
         <div class="rekap-rata">
-          ${s.rata!==null?s.rata.toFixed(2):'—'}
+          ${fmt2(s.rata)}
           <span>${s.rata!==null?'rata-rata · '+s.nilai.filter(v=>v!==null).length+' mapel':'belum ada nilai'}</span>
         </div>
       </div>
@@ -522,15 +589,15 @@ function downloadExcel() {
   const headers=['No','NIS','Nama Siswa',...mapel,'Jumlah','Rata-rata','Peringkat'];
   const data1=[
     ['LEDGER NILAI SEMESTER GENAP TAHUN PELAJARAN 2025/2026'],
-    ['Kelas X Manajemen Perkantoran dan Layanan Bisnis (X ULP )'],
+    ['Kelas XI Usaha Layanan Pariwisata (XI ULP  )'],
     [],
     headers
   ];
   siswa.forEach(s=>{
     data1.push([s.no,s.nis||'',s.nama,
-      ...s.nilai.map(v=>v!==null?v:''),
-      s.jumlah!==null?+Math.round(s.jumlah):'',
-      s.rata!==null?+s.rata.toFixed(2):'',
+      ...s.nilai.map(v=>v!==null?+Number(v).toFixed(2):''),
+      s.jumlah!==null?+Number(s.jumlah).toFixed(2):'',
+      s.rata!==null?+Number(s.rata).toFixed(2):'',
       s.peringkat||'']);
   });
   const ws1=XLSX.utils.aoa_to_sheet(data1);
@@ -540,12 +607,12 @@ function downloadExcel() {
   const ranked=[...siswa].filter(s=>s.rata!==null).sort((a,b)=>b.rata-a.rata);
   const data2=[
     ['REKAP PERINGKAT — SEMESTER GENAP 2025/2026'],
-    ['Kelas XTJKT1'],
+    ['Kelas XIULP '],
     [],
     ['Peringkat','No','NIS','Nama Siswa','Rata-rata','Nilai Terisi']
   ];
   ranked.forEach((s,i)=>{
-    data2.push([i+1,s.no,s.nis||'',s.nama,+s.rata.toFixed(2),s.nilai.filter(v=>v!==null).length+' mapel']);
+    data2.push([i+1,s.no,s.nis||'',s.nama,+Number(s.rata).toFixed(2),s.nilai.filter(v=>v!==null).length+' mapel']);
   });
   const ws2=XLSX.utils.aoa_to_sheet(data2);
   ws2['!cols']=[{wch:10},{wch:6},{wch:12},{wch:32},{wch:12},{wch:14}];
@@ -577,3 +644,5 @@ loadData();
 </script>
 </body>
 </html>
+
+
